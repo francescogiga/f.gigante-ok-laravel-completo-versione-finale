@@ -1,0 +1,287 @@
+/* ─── Palette ───────────────────────────────────────────────
+   --bg:       #0f0f0f   sfondo principale
+   --surface:  #1a1a1a   card / form
+   --surface2: #242424   hover / bordi
+   --accent:   #e50914   rosso cinema (Netflix-like)
+   --accent2:  #b20710   hover accent
+   --text:     #f1f1f1   testo principale
+   --muted:    #8a8a8a   testo secondario
+──────────────────────────────────────────────────────────── */
+
+:root {
+  --bg:       #0f0f0f;
+  --surface:  #1a1a1a;
+  --surface2: #242424;
+  --accent:   #e50914;
+  --accent2:  #b20710;
+  --text:     #f1f1f1;
+  --muted:    #8a8a8a;
+}
+
+/* Base */
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* ─── Navbar ─────────────────────────────────────────────── */
+.navbar {
+  background-color: rgba(15, 15, 15, 0.97) !important;
+  border-bottom: 1px solid #2a2a2a !important;
+  backdrop-filter: blur(8px);
+}
+.navbar-brand {
+  color: var(--accent) !important;
+  font-weight: 700;
+  font-size: 1.4rem;
+  letter-spacing: 0.5px;
+}
+.navbar-brand:hover { color: var(--accent2) !important; }
+.nav-link {
+  color: var(--muted) !important;
+  font-size: 0.9rem;
+  transition: color 0.2s;
+}
+.nav-link:hover, .nav-link.active { color: var(--text) !important; }
+.dropdown-menu {
+  background-color: var(--surface);
+  border: 1px solid var(--surface2);
+}
+.dropdown-item {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.dropdown-item:hover {
+  background-color: var(--surface2);
+  color: var(--text);
+}
+.dropdown-divider { border-color: var(--surface2); }
+.btn-register {
+  background-color: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 0.35rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+.btn-register:hover { background-color: var(--accent2); color: #fff; }
+
+/* ─── Hero ───────────────────────────────────────────────── */
+.hero-section {
+  background-image: url('../../public/media/header.jpeg');
+  min-height: 92vh;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.hero-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.75) 100%);
+}
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+  padding: 2rem;
+}
+.hero-content h1 {
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: #fff;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.6);
+}
+.hero-content p {
+  color: rgba(255,255,255,0.75);
+  font-size: 1.15rem;
+}
+
+/* ─── Buttons ────────────────────────────────────────────── */
+.btn-accent {
+  background-color: var(--accent);
+  color: #fff;
+  border: none;
+  font-weight: 600;
+  transition: background 0.2s, transform 0.15s;
+}
+.btn-accent:hover {
+  background-color: var(--accent2);
+  color: #fff;
+  transform: translateY(-1px);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid rgba(255,255,255,0.3);
+  font-weight: 500;
+  transition: border-color 0.2s, background 0.2s;
+}
+.btn-ghost:hover {
+  border-color: var(--text);
+  background: rgba(255,255,255,0.05);
+  color: var(--text);
+}
+
+/* Override Bootstrap warning btn → accent rosso */
+.btn-warning {
+  background-color: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: #fff !important;
+  font-weight: 600;
+}
+.btn-warning:hover, .btn-warning:focus {
+  background-color: var(--accent2) !important;
+  border-color: var(--accent2) !important;
+  color: #fff !important;
+}
+.btn-outline-warning {
+  color: var(--accent) !important;
+  border-color: var(--accent) !important;
+  font-weight: 500;
+}
+.btn-outline-warning:hover {
+  background-color: var(--accent) !important;
+  color: #fff !important;
+}
+
+/* Badge generi */
+.badge.bg-warning {
+  background-color: var(--surface2) !important;
+  color: var(--muted) !important;
+  font-weight: 400;
+  font-size: 0.72rem;
+  letter-spacing: 0.3px;
+}
+.badge.bg-warning:hover {
+  background-color: var(--accent) !important;
+  color: #fff !important;
+}
+
+/* ─── Movie card ─────────────────────────────────────────── */
+.movie-card {
+  background-color: var(--surface);
+  border: none !important;
+  border-radius: 6px;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.movie-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.6) !important;
+}
+.movie-card-img {
+  height: 280px;
+  object-fit: cover;
+  width: 100%;
+}
+.card-body.bg-dark-subtle {
+  background-color: var(--surface) !important;
+}
+
+/* ─── Genre card ─────────────────────────────────────────── */
+.genre-card {
+  background: var(--surface);
+  border: 1px solid var(--surface2);
+  border-radius: 6px;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+  min-height: 80px;
+}
+.genre-card:hover {
+  background: var(--surface2);
+  border-color: var(--accent);
+  transform: translateY(-3px);
+}
+
+/* ─── Social card ────────────────────────────────────────── */
+.social-card {
+  background: var(--surface);
+  border: 1px solid var(--surface2);
+  border-radius: 6px;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+  cursor: pointer;
+}
+.social-card:hover {
+  background: var(--surface2);
+  border-color: var(--accent);
+  transform: translateY(-3px);
+}
+.social-card i { color: var(--accent) !important; }
+
+/* ─── Forms ──────────────────────────────────────────────── */
+.form-control.bg-dark,
+.form-control[class*="bg-dark"] {
+  background-color: #111 !important;
+  border-color: #2e2e2e !important;
+  color: var(--text) !important;
+}
+.form-control.bg-dark:focus {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px rgba(229,9,20,0.15) !important;
+}
+.form-control::placeholder { color: #555 !important; }
+.form-label { color: #ccc !important; font-size: 0.875rem; }
+.bg-dark-subtle {
+  background-color: var(--surface) !important;
+}
+
+/* ─── Auth cards ─────────────────────────────────────────── */
+.auth-card {
+  background-color: var(--surface);
+  border-radius: 8px;
+  padding: 2.5rem;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+}
+
+/* ─── Team / profile avatar ──────────────────────────────── */
+.avatar-circle {
+  background-color: var(--accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ─── Footer ─────────────────────────────────────────────── */
+footer {
+  background-color: #0a0a0a !important;
+  border-top: 1px solid #1e1e1e !important;
+}
+
+/* ─── Genre badge inline ─────────────────────────────────── */
+.genre-badge {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border-radius: 3px;
+  font-size: 0.72rem;
+  background-color: var(--surface2);
+  color: var(--muted);
+  transition: background 0.15s, color 0.15s;
+}
+.genre-badge:hover {
+  background-color: var(--accent);
+  color: #fff;
+}
+
+/* ─── Page form container ────────────────────────────────── */
+.page-form {
+  background-color: var(--surface);
+  border: 1px solid var(--surface2);
+  border-radius: 8px;
+  padding: 2rem;
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #444; }
