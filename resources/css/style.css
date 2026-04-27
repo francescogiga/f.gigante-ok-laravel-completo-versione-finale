@@ -30,6 +30,8 @@ body {
   background-color: rgba(15, 15, 15, 0.97) !important;
   border-bottom: 1px solid #2a2a2a !important;
   backdrop-filter: blur(8px);
+  position: relative;
+  z-index: 1030;
 }
 .navbar-brand {
   color: var(--accent) !important;

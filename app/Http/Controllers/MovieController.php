@@ -114,14 +114,14 @@ public function update(MovieEditRequest $request, Movie $movie)
 }
 
 public function destroy(Movie $movie)
-{ 
+{
     if($movie->user_id == Auth::user()->id){
-       $movie->delete();
-    return redirect()->route('homepage')->with('successMessage','Hai correttamente eliminato il film');  
+        $movie->genres()->detach();
+        $movie->delete();
+        return redirect()->route('homepage')->with('successMessage','Hai correttamente eliminato il film');
     } else {
-      return redirect()->route('homepage')->with('errorMessage', 'non puoi vedere questa pagina'); 
+        return redirect()->route('homepage')->with('errorMessage', 'non puoi vedere questa pagina');
     }
-       
 }
 
 }
